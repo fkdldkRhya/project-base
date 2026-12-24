@@ -1,0 +1,7 @@
+# 올리기 전:
+#   1. 검토 커밋 확인 — 맨 끝 커밋이 이번에 올리는 커밋 전부를 덮는 빈 검토 커밋(chore(review): …)이어야 한다
+#      (scripts/review/lib.mjs — 검토는 Claude 의 /project-review). 원격이 비어 있는 첫 푸시는 통과한다.
+#   2. 전체 검사(금지 패턴·포맷·린트·타입·단위·통합 시험).
+set -e
+node scripts/review/check-push.mjs
+pnpm verify

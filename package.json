@@ -1,0 +1,40 @@
+{
+  "name": "project-base",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.13.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "init:project": "node scripts/init.mjs",
+    "new:package": "node scripts/new-package.mjs",
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "verify": "node scripts/heavy.mjs pnpm run verify:now",
+    "verify:now": "pnpm guard:scan && turbo run format:check lint typecheck test build --continue=always",
+    "heavy": "node scripts/heavy.mjs",
+    "guard:scan": "node packages/config/guard/cli.js all",
+    "infra:up": "docker compose --env-file .env.local up -d --wait",
+    "infra:down": "docker compose --env-file .env.local down",
+    "db:plan": "node scripts/db.mjs plan",
+    "db:apply": "node scripts/db.mjs apply",
+    "db:watch": "node scripts/db.mjs watch",
+    "db:check": "node scripts/db.mjs check",
+    "db:approve": "node scripts/db.mjs approve",
+    "db:snapshot": "node scripts/db.mjs snapshot",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@app/config": "workspace:*",
+    "husky": "9.1.7",
+    "prettier": "3.9.10",
+    "turbo": "2.11.10",
+    "typescript": "5.9.3"
+  }
+}

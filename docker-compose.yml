@@ -1,0 +1,22 @@
+# 개발용 인프라. 접속 값은 .env.local 에서만 읽고, 포트는 이 컴퓨터(127.0.0.1)에만 연다.
+name: project-base-dev
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?set in .env.local}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env.local}
+      POSTGRES_DB: ${POSTGRES_DB:?set in .env.local}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:?set in .env.local}:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  postgres-data:

@@ -1,0 +1,20 @@
+.DS_Store
+node_modules
+.turbo
+dist
+.next
+coverage
+*.tsbuildinfo
+next-env.d.ts
+playwright-report
+test-results
+blob-report
+
+# 로컬 접속 값
+.env
+.env.*
+!.env*.example
+
+# Claude Code 의 개인 설정·작업 트리
+.claude/settings.local.json
+.claude/worktrees/

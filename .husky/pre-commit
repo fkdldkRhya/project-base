@@ -1,0 +1,10 @@
+# 커밋 전: 금지 패턴·비밀값 검사, 포맷 검사, 바뀐 패키지와 그것을 쓰는 패키지의 린트·타입 검사.
+set -e
+node packages/config/guard/cli.js staged
+# -r: 담긴 파일이 없으면(빈 검토 커밋) 돌리지 않는다. GNU xargs(Linux·Windows)는 이것이 없으면 인자 없이 한 번 돈다
+git diff --cached --name-only --diff-filter=ACMR -z | xargs -0 -r pnpm exec prettier --check --ignore-unknown --no-error-on-unmatched-pattern
+if git rev-parse --verify --quiet HEAD > /dev/null; then
+  pnpm exec turbo run lint typecheck --filter='...[HEAD]' --output-logs=errors-only
+else
+  pnpm exec turbo run lint typecheck --output-logs=errors-only
+fi

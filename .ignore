@@ -1,0 +1,2 @@
+# 검색 도구(ripgrep)가 읽지 않을 파일. 유료 라이선스 키처럼 내용이 나오면 안 되는 것을 적는다
+# (packages/config/project.config.js 의 unreadableFiles 와 맞춘다).

@@ -1,0 +1,2 @@
+# Windows 에서도 줄 끝을 LF 로 둔다(훅 스크립트와 prettier 가 CRLF 에서 깨진다)
+* text=auto eol=lf

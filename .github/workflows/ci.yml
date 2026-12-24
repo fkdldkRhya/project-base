@@ -1,0 +1,52 @@
+# main 으로 들어가는 PR 에서 돈다. 훅을 건너뛰었거나 훅이 없는 PC 에서 올린 커밋도 여기서 막힌다.
+# GitHub 저장소 설정에서 main 가지 보호를 켜고 「verify」 통과를 조건으로 건다(사람이 한다).
+name: ci
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: 커밋 메시지 검사
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for sha in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            git log -1 --format=%B "$sha" > "$RUNNER_TEMP/msg"
+            node packages/config/guard/cli.js commit-msg "$RUNNER_TEMP/msg"
+          done
+
+      # db:start
+      - name: 승인 없는 위험 DB 변경 검사
+        run: pnpm db:check
+      # db:end
+
+      - name: 전체 검사
+        run: pnpm verify

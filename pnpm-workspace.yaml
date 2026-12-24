@@ -1,0 +1,11 @@
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+
+# 설치 때 빌드 스크립트를 돌려도 되는 의존성. 새 의존성이 물으면 확인하고 더한다.
+allowBuilds:
+  esbuild: true
+  cpu-features: false
+  protobufjs: false
+  ssh2: false

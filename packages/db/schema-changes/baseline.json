@@ -1,0 +1,49 @@
+{
+  "tables": [
+    {
+      "key": "exampleItem",
+      "name": "example_items",
+      "columns": [
+        {
+          "key": "id",
+          "name": "id",
+          "type": "uuid",
+          "notNull": true,
+          "default": "gen_random_uuid()"
+        },
+        {
+          "key": "title",
+          "name": "title",
+          "type": "text",
+          "notNull": true
+        },
+        {
+          "key": "version",
+          "name": "version",
+          "type": "integer",
+          "notNull": true,
+          "default": "1"
+        },
+        {
+          "key": "createdAt",
+          "name": "created_at",
+          "type": "timestamptz",
+          "notNull": true,
+          "default": "now()"
+        }
+      ],
+      "primaryKey": [
+        "id"
+      ],
+      "indexes": [
+        {
+          "key": "createdAt",
+          "name": "example_items_created_at_idx",
+          "columns": [
+            "createdAt"
+          ]
+        }
+      ]
+    }
+  ]
+}

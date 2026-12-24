@@ -1,0 +1,2 @@
+# 커밋 메시지 검사: `종류(범위): 한국어 요약`
+node packages/config/guard/cli.js commit-msg "$1"

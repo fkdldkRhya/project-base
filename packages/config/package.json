@@ -1,0 +1,31 @@
+{
+  "name": "@app/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tsconfig/*": "./tsconfig/*",
+    "./eslint": "./eslint.config.base.js",
+    "./eslint/next": "./eslint.config.next.js",
+    "./prettier": "./prettier.config.base.js",
+    "./eslint/structure": "./eslint.config.structure.js",
+    "./test-containers": {
+      "types": "./test-containers.d.ts",
+      "default": "./test-containers.js"
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@eslint/js": "9.39.5",
+    "@next/eslint-plugin-next": "15.5.28",
+    "eslint": "9.39.5",
+    "globals": "17.13.0",
+    "typescript-eslint": "8.72.0"
+  },
+  "devDependencies": {
+    "vitest": "4.1.12"
+  }
+}
