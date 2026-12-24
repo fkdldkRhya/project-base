@@ -5,7 +5,7 @@
 // 의존성을 깔기 전에도 돌 수 있게 node 기본 기능만 쓴다(`node scripts/init.mjs …`).
 import { execFileSync, spawnSync } from "node:child_process";
 import { randomBytes } from "node:crypto";
-import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:net";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -36,8 +36,31 @@ if (!works("git --version")) stop("git is required");
 if (!works("pnpm --version")) stop("pnpm is required (npm install -g pnpm)");
 
 if (name && current === BASE) {
-  for (const rel of ["package.json", "docker-compose.yml", "AGENTS.md", "README.md"])
+  for (const rel of ["package.json", "docker-compose.yml", "AGENTS.md"])
     writeFileSync(at(rel), read(rel).replaceAll(BASE, name));
+  // 바탕의 MIT 고지는 남기되, 새 프로젝트까지 MIT 라고 말하지 않게 한다(라이선스는 그 프로젝트가 정한다)
+  if (existsSync(at("LICENSE"))) renameSync(at("LICENSE"), at(`LICENSE.${BASE}`));
+  const pkg = JSON.parse(read("package.json"));
+  delete pkg.license;
+  delete pkg.description;
+  writeFileSync(at("package.json"), `${JSON.stringify(pkg, null, 2)}\n`);
+  writeFileSync(
+    at("README.md"),
+    `# ${name}
+
+(무엇을 만드는지 적는다)
+
+## 개발 준비
+
+Node 24 이상, pnpm, git 이 필요하다. DB 를 쓰면 Docker 도 있어야 한다.
+
+\`\`\`bash
+node scripts/init.mjs
+\`\`\`
+
+날마다 쓰는 명령은 [docs/development.md](docs/development.md), 규칙은 [docs/standards.md](docs/standards.md) 에 있다.
+`,
+  );
 }
 
 if (noDb && existsSync(at("packages/db"))) {

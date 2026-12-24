@@ -17,7 +17,7 @@ description: 바탕 저장소로 새 프로젝트를 시작할 때 무엇을 만
 
 3. **적는다.** 들은 것만 적고, 모르는 것은 지어내지 않고 `docs/tracking/status.md` 의 「사람이 정할 것」에 남긴다.
    - `AGENTS.md`: 첫머리의 빈자리를 두세 문장으로 바꾼다. 이 프로젝트에서 어기면 큰일 나는 것이 있으면 「어길 수 없는 것」에 더한다.
-   - `README.md`: 바탕 저장소 설명을 이 프로젝트 설명으로 바꾼다. 다른 PC 에서 받았을 때의 준비 방법은 남긴다.
+   - `README.md`: 첫머리에 무엇을 만드는지 적는다. 개발 준비 방법은 남긴다.
    - `docs/architecture.md`, `docs/business-rules.md`: 정해진 것만.
    - `docs/tracking/decisions.md`: 기술 선택과 까닭.
 

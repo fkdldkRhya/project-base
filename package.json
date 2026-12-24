@@ -1,6 +1,8 @@
 {
   "name": "project-base",
   "private": true,
+  "description": "모노레포·DB 변경 엔진·훅·규칙·검토 스킬이 든 프로젝트 공통 바탕",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@11.13.1",
   "engines": {
